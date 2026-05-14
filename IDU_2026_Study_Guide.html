@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB MYP IDU 2026 — Identity, Nature & Nurture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-2: #f0ede6;
+  --border: #e5e0d8;
+  --text-primary: #1a1714;
+  --text-secondary: #5a5550;
+  --text-muted: #8a8580;
+  --accent: #2d5a8e;
+  --accent-light: #e8f0f9;
+  --accent-2: #7a3e2e;
+  --accent-3: #2e6b4f;
+  --accent-3-light: #e6f4ee;
+  --highlight: #f5e6c8;
+  --highlight-border: #d4a843;
+  --warn: #fdf0e6;
+  --warn-border: #c97c3a;
+  --tag-bg: #eee9e0;
+  --sidebar-w: 260px;
+  --radius: 8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text-primary);
+  line-height:1.7;
+  min-height:100vh;
+}
+/* LAYOUT */
+.layout{display:flex;min-height:100vh}
+.sidebar{
+  width:var(--sidebar-w);
+  min-height:100vh;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+  padding:2rem 0 4rem;
+  flex-shrink:0;
+  scrollbar-width:thin;
+  scrollbar-color:var(--border) transparent;
+}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-track{background:transparent}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.sidebar-logo{
+  padding:0 1.5rem 1.5rem;
+  border-bottom:1px solid var(--border);
+  margin-bottom:1rem;
+}
+.sidebar-logo .ib-badge{
+  display:inline-block;
+  background:var(--accent);
+  color:#fff;
+  font-size:0.65rem;
+  font-weight:600;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  padding:0.3rem 0.6rem;
+  border-radius:4px;
+  margin-bottom:0.5rem;
+}
+.sidebar-logo h2{
+  font-family:'Lora',serif;
+  font-size:1rem;
+  font-weight:600;
+  color:var(--text-primary);
+  line-height:1.3;
+}
+.sidebar-logo p{font-size:0.75rem;color:var(--text-muted);margin-top:0.25rem}
+.nav-section-label{
+  font-size:0.65rem;
+  font-weight:600;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--text-muted);
+  padding:0 1.5rem;
+  margin:1.25rem 0 0.4rem;
+}
+.nav-item{
+  display:block;
+  padding:0.45rem 1.5rem;
+  font-size:0.83rem;
+  color:var(--text-secondary);
+  text-decoration:none;
+  border-left:2px solid transparent;
+  transition:all 0.15s;
+  cursor:pointer;
+}
+.nav-item:hover{
+  color:var(--accent);
+  background:var(--accent-light);
+  border-left-color:var(--accent);
+}
+.nav-item.active{
+  color:var(--accent);
+  background:var(--accent-light);
+  border-left-color:var(--accent);
+  font-weight:500;
+}
+/* DARK MODE TOGGLE */
+.sidebar-footer{
+  padding:1.5rem;
+  border-top:1px solid var(--border);
+  margin-top:auto;
+}
+.toggle-row{display:flex;align-items:center;gap:0.6rem;font-size:0.8rem;color:var(--text-muted)}
+.toggle{position:relative;display:inline-block;width:36px;height:20px}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-slider{
+  position:absolute;inset:0;
+  background:var(--border);
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.toggle-slider::before{
+  content:'';position:absolute;
+  height:14px;width:14px;
+  left:3px;bottom:3px;
+  background:white;
+  border-radius:50%;
+  transition:0.3s;
+}
+input:checked + .toggle-slider{background:var(--accent)}
+input:checked + .toggle-slider::before{transform:translateX(16px)}
+
+/* MAIN */
+.main{flex:1;max-width:calc(100% - var(--sidebar-w));min-width:0}
+.page-hero{
+  background:linear-gradient(135deg,#1c3a5e 0%,#2d5a8e 50%,#1c3a5e 100%);
+  padding:4rem 3rem;
+  position:relative;
+  overflow:hidden;
+}
+.page-hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.page-hero-inner{position:relative;z-index:1;max-width:700px}
+.hero-tag{
+  display:inline-block;
+  background:rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.9);
+  font-size:0.72rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:0.35rem 0.8rem;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.2);
+  margin-bottom:1.25rem;
+}
+.page-hero h1{
+  font-family:'Lora',serif;
+  font-size:2.6rem;
+  color:#ffffff;
+  line-height:1.2;
+  margin-bottom:1rem;
+  font-weight:700;
+}
+.page-hero p{
+  color:rgba(255,255,255,0.75);
+  font-size:1.05rem;
+  max-width:560px;
+  line-height:1.65;
+}
+.hero-meta{
+  display:flex;gap:1.5rem;margin-top:2rem;flex-wrap:wrap;
+}
+.hero-meta-item{
+  display:flex;align-items:center;gap:0.5rem;
+  color:rgba(255,255,255,0.65);
+  font-size:0.82rem;
+}
+.hero-meta-item span.dot{
+  width:6px;height:6px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.4);
+  display:inline-block;
+}
+
+/* CONTENT */
+.content{padding:2.5rem 3rem;max-width:860px}
+.section{margin-bottom:4rem;scroll-margin-top:2rem}
+.section-header{
+  display:flex;align-items:flex-start;gap:1rem;
+  margin-bottom:1.75rem;
+  padding-bottom:1rem;
+  border-bottom:1px solid var(--border);
+}
+.section-num{
+  font-family:'DM Mono',monospace;
+  font-size:0.72rem;
+  color:var(--text-muted);
+  background:var(--tag-bg);
+  padding:0.25rem 0.55rem;
+  border-radius:4px;
+  white-space:nowrap;
+  margin-top:0.35rem;
+}
+.section-header h2{
+  font-family:'Lora',serif;
+  font-size:1.75rem;
+  font-weight:600;
+  color:var(--text-primary);
+  line-height:1.3;
+}
+.section-header p{
+  font-size:0.9rem;
+  color:var(--text-secondary);
+  margin-top:0.35rem;
+}
+h3.sub-heading{
+  font-family:'Lora',serif;
+  font-size:1.15rem;
+  font-weight:600;
+  color:var(--text-primary);
+  margin:2rem 0 0.75rem;
+}
+h4.sub-sub{
+  font-size:0.9rem;
+  font-weight:600;
+  color:var(--accent);
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  margin:1.5rem 0 0.5rem;
+}
+p{margin-bottom:1rem;color:var(--text-secondary);font-size:0.95rem}
+p:last-child{margin-bottom:0}
+strong{color:var(--text-primary)}
+/* CARDS */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.5rem;
+  margin-bottom:1rem;
+}
+.card-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem;
+  margin:1rem 0;
+}
+.card-grid.three{grid-template-columns:1fr 1fr 1fr}
+/* HIGHLIGHT BOXES */
+.highlight-box{
+  background:var(--highlight);
+  border-left:3px solid var(--highlight-border);
+  border-radius:0 var(--radius) var(--radius) 0;
+  padding:1.25rem 1.5rem;
+  margin:1.5rem 0;
+}
+.highlight-box .hb-label{
+  font-size:0.68rem;
+  font-weight:600;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--highlight-border);
+  margin-bottom:0.4rem;
+}
+.highlight-box p{color:var(--text-primary);font-size:0.92rem;margin:0}
+.info-box{
+  background:var(--accent-light);
+  border-left:3px solid var(--accent);
+  border-radius:0 var(--radius) var(--radius) 0;
+  padding:1.25rem 1.5rem;
+  margin:1.5rem 0;
+}
+.info-box .ib-label{
+  font-size:0.68rem;
+  font-weight:600;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:0.4rem;
+}
+.warn-box{
+  background:var(--warn);
+  border-left:3px solid var(--warn-border);
+  border-radius:0 var(--radius) var(--radius) 0;
+  padding:1.25rem 1.5rem;
+  margin:1.5rem 0;
+}
+.green-box{
+  background:var(--accent-3-light);
+  border-left:3px solid var(--accent-3);
+  border-radius:0 var(--radius) var(--radius) 0;
+  padding:1.25rem 1.5rem;
+  margin:1.5rem 0;
+}
+/* TABLES */
+table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:0.88rem}
+th{
+  background:var(--surface-2);
+  font-weight:600;
+  font-size:0.78rem;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  color:var(--text-secondary);
+  padding:0.75rem 1rem;
+  text-align:left;
+  border-bottom:2px solid var(--border);
+}
+td{
+  padding:0.7rem 1rem;
+  border-bottom:1px solid var(--border);
+  color:var(--text-secondary);
+  font-size:0.9rem;
+  vertical-align:top;
+}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg)}
+/* LISTS */
+ul.styled,ol.styled{padding-left:1.25rem;margin-bottom:1rem}
+ul.styled li,ol.styled li{
+  color:var(--text-secondary);
+  font-size:0.93rem;
+  margin-bottom:0.45rem;
+  line-height:1.6;
+}
+ul.styled li::marker{color:var(--accent)}
+/* TAGS */
+.tag-row{display:flex;flex-wrap:wrap;gap:0.5rem;margin:0.75rem 0}
+.tag{
+  font-size:0.74rem;
+  padding:0.25rem 0.65rem;
+  border-radius:20px;
+  font-weight:500;
+}
+.tag-science{background:#e8f0f9;color:#2d5a8e}
+.tag-ins{background:#f0e8f9;color:#6a2d8e}
+.tag-both{background:#e8f9ee;color:#2d8e5a}
+.tag-global{background:#f9ede8;color:#8e4a2d}
+/* COLLAPSIBLE */
+.collapsible{margin-bottom:0.75rem}
+.collapsible-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 1.25rem;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  cursor:pointer;
+  font-weight:500;
+  font-size:0.92rem;
+  color:var(--text-primary);
+  transition:all 0.15s;
+}
+.collapsible-header:hover{background:var(--accent-light);border-color:var(--accent)}
+.collapsible-header .chevron{
+  transition:transform 0.2s;
+  color:var(--text-muted);
+  font-size:0.85rem;
+}
+.collapsible-header.open .chevron{transform:rotate(180deg)}
+.collapsible-body{
+  display:none;
+  padding:1.25rem;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-top:none;
+  border-radius:0 0 var(--radius) var(--radius);
+}
+.collapsible-body.open{display:block}
+/* ATHLETE PROFILES */
+.athlete-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.athlete-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.25rem;
+}
+.athlete-name{
+  font-family:'Lora',serif;
+  font-size:1.05rem;
+  font-weight:600;
+  color:var(--text-primary);
+  margin-bottom:0.15rem;
+}
+.athlete-meaning{
+  font-size:0.75rem;
+  color:var(--text-muted);
+  font-style:italic;
+  margin-bottom:0.75rem;
+}
+.athlete-stat{
+  display:flex;justify-content:space-between;
+  font-size:0.82rem;
+  padding:0.3rem 0;
+  border-bottom:1px solid var(--border);
+}
+.athlete-stat:last-child{border-bottom:none}
+.athlete-stat .label{color:var(--text-muted);font-weight:500}
+.athlete-stat .value{color:var(--text-primary);font-weight:500}
+/* QUESTIONS */
+.question-block{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  margin-bottom:1rem;
+  overflow:hidden;
+}
+.q-header{
+  padding:1rem 1.25rem;
+  font-weight:500;
+  font-size:0.92rem;
+  cursor:pointer;
+  display:flex;gap:0.75rem;align-items:flex-start;
+}
+.q-num{
+  background:var(--accent);
+  color:white;
+  font-size:0.72rem;
+  font-weight:600;
+  padding:0.2rem 0.5rem;
+  border-radius:4px;
+  white-space:nowrap;
+  margin-top:0.05rem;
+}
+.q-ans{
+  display:none;
+  padding:0 1.25rem 1.25rem 3rem;
+}
+.q-ans.open{display:block}
+.q-ans p{color:var(--text-secondary);font-size:0.9rem}
+/* DATA BOXES */
+.data-stat-row{display:flex;gap:1rem;margin:1rem 0;flex-wrap:wrap}
+.data-stat{
+  flex:1;min-width:120px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1rem;
+  text-align:center;
+}
+.data-stat .stat-num{
+  font-family:'Lora',serif;
+  font-size:2rem;
+  font-weight:700;
+  color:var(--accent);
+  line-height:1;
+}
+.data-stat .stat-label{
+  font-size:0.75rem;
+  color:var(--text-muted);
+  margin-top:0.35rem;
+}
+/* CONCEPT MAP */
+.concept-map{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:2rem;
+  margin:1.5rem 0;
+  text-align:center;
+}
+.cm-center{
+  display:inline-block;
+  background:var(--accent);
+  color:white;
+  padding:0.75rem 1.5rem;
+  border-radius:var(--radius);
+  font-family:'Lora',serif;
+  font-weight:600;
+  font-size:1.05rem;
+  margin-bottom:1.5rem;
+}
+.cm-branches{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:0.75rem;
+}
+.cm-node{
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:0.6rem 1rem;
+  font-size:0.83rem;
+  font-weight:500;
+  color:var(--text-secondary);
+  position:relative;
+}
+/* SUMMARY BOX */
+.summary-box{
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.5rem;
+  margin-top:2rem;
+}
+.summary-box h4{
+  font-family:'Lora',serif;
+  font-size:1rem;
+  font-weight:600;
+  color:var(--text-primary);
+  margin-bottom:1rem;
+}
+/* CRITERIA TABLE */
+.criteria-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.5rem;
+  margin-bottom:1rem;
+  border-top:3px solid var(--accent);
+}
+.criteria-card.b{border-top-color:#6a2d8e}
+.criteria-card.c{border-top-color:var(--accent-3)}
+.criteria-title{
+  font-weight:600;
+  font-size:1rem;
+  color:var(--text-primary);
+  margin-bottom:0.35rem;
+}
+.criteria-marks{
+  font-size:0.75rem;
+  color:var(--text-muted);
+  margin-bottom:0.75rem;
+}
+/* GLOSSARY */
+.glossary-item{
+  padding:0.9rem 0;
+  border-bottom:1px solid var(--border);
+  display:flex;gap:1.5rem;
+  align-items:baseline;
+}
+.glossary-item:last-child{border-bottom:none}
+.gloss-term{
+  font-weight:600;
+  font-size:0.9rem;
+  color:var(--accent);
+  min-width:180px;
+  flex-shrink:0;
+  font-family:'DM Mono',monospace;
+}
+.gloss-def{font-size:0.88rem;color:var(--text-secondary)}
+/* PROGRESS */
+.progress-bar-wrap{
+  background:var(--border);
+  border-radius:10px;
+  height:6px;
+  margin-top:0.5rem;
+  overflow:hidden;
+}
+.progress-bar{
+  height:100%;
+  border-radius:10px;
+  background:linear-gradient(90deg,var(--accent),#4a90d9);
+}
+/* DARK MODE */
+body.dark{
+  --bg:#0f0e0c;
+  --surface:#1a1816;
+  --surface-2:#221f1c;
+  --border:#2e2b27;
+  --text-primary:#f0ede6;
+  --text-secondary:#a09a90;
+  --text-muted:#706a60;
+  --accent-light:#1c2d3f;
+  --tag-bg:#221f1c;
+  --highlight:#2a2010;
+  --warn:#2a1c10;
+  --accent-3-light:#102018;
+}
+/* RESPONSIVE */
+@media(max-width:900px){
+  .sidebar{display:none}
+  .main{max-width:100%}
+  .content{padding:2rem 1.5rem}
+  .card-grid,.athlete-grid{grid-template-columns:1fr}
+  .page-hero{padding:2.5rem 1.5rem}
+  .page-hero h1{font-size:1.9rem}
+}
+/* SCROLLBAR */
+body::-webkit-scrollbar{width:6px}
+body::-webkit-scrollbar-track{background:var(--bg)}
+body::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.ref-badge{
+  display:inline-block;
+  background:var(--tag-bg);
+  color:var(--text-muted);
+  font-size:0.72rem;
+  font-family:'DM Mono',monospace;
+  padding:0.2rem 0.5rem;
+  border-radius:4px;
+  margin-right:0.4rem;
+}
+.divider{height:1px;background:var(--border);margin:2rem 0}
+.twin-comparison{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.twin-card{
+  padding:1.25rem;
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+}
+.twin-card.mz{background:#e8f0f9;border-color:#b8d0e8}
+.twin-card.dz{background:#f0e8f9;border-color:#d0b8e8}
+.twin-card h4{font-size:0.85rem;font-weight:700;margin-bottom:0.5rem}
+.twin-card.mz h4{color:#2d5a8e}
+.twin-card.dz h4{color:#6a2d8e}
+</style>
+</head>
+<body>
+<div class="layout">
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="ib-badge">IB MYP · May 2026</div>
+    <h2>Interdisciplinary Unit</h2>
+    <p>Sciences × Individuals &amp; Societies</p>
+  </div>
+
+  <div class="nav-section-label">Overview</div>
+  <a class="nav-item active" href="#overview">Unit Overview</a>
+  <a class="nav-item" href="#soe">Statement of Inquiry</a>
+  <a class="nav-item" href="#criteria">Assessment Criteria</a>
+
+  <div class="nav-section-label">Reference 1–2</div>
+  <a class="nav-item" href="#nature-nurture">Nature &amp; Nurture</a>
+  <a class="nav-item" href="#nominative">Nominative Determinism</a>
+
+  <div class="nav-section-label">Reference 3–4</div>
+  <a class="nav-item" href="#twin-studies">Twin Studies &amp; Data</a>
+  <a class="nav-item" href="#twins-stories">Twins Separated at Birth</a>
+
+  <div class="nav-section-label">Reference 5–6</div>
+  <a class="nav-item" href="#nova">NOVA Food Classification</a>
+  <a class="nav-item" href="#upf-health">UPF &amp; Health Data</a>
+  <a class="nav-item" href="#upf-story">Aimee Kingston's Story</a>
+
+  <div class="nav-section-label">Reference 7–8</div>
+  <a class="nav-item" href="#somatotyping">Somatotyping</a>
+  <a class="nav-item" href="#athletes">Athlete Profiles</a>
+
+  <div class="nav-section-label">Synthesis</div>
+  <a class="nav-item" href="#interdisciplinary">Interdisciplinary Links</a>
+  <a class="nav-item" href="#questions">Revision Questions</a>
+  <a class="nav-item" href="#glossary">Glossary</a>
+
+  <div style="height:1.5rem"></div>
+  <div class="sidebar-footer">
+    <div class="toggle-row">
+      <label class="toggle">
+        <input type="checkbox" id="darkToggle">
+        <span class="toggle-slider"></span>
+      </label>
+      Dark mode
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="hero-tag">IB MYP Year 5 · IDU Pre-Release 2026</div>
+      <h1>Identity, Nature &amp; Nurture</h1>
+      <p>A complete interdisciplinary study guide connecting Sciences and Individuals &amp; Societies through genetics, nutrition, sport, and the question of who we are.</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item"><span class="dot"></span>8 References</div>
+        <div class="hero-meta-item"><span class="dot"></span>Sciences × INS</div>
+        <div class="hero-meta-item"><span class="dot"></span>36 Total Marks</div>
+        <div class="hero-meta-item"><span class="dot"></span>3 Criteria</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- OVERVIEW -->
+    <section class="section" id="overview">
+      <div class="section-header">
+        <span class="section-num">00</span>
+        <div>
+          <h2>Unit Overview</h2>
+          <p>Understanding the structure, disciplines, and big ideas of this IDU</p>
+        </div>
+      </div>
+
+      <p>This IDU asks one of the most profound questions in science and philosophy: <strong>what makes us who we are?</strong> It bridges <em>Biology/Sciences</em> — which explains the genetic machinery of inheritance — with <em>Individuals &amp; Societies</em> — which examines how culture, environment, economics, and society shape human identity and behaviour.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <h4 class="sub-sub">Sciences</h4>
+          <p>Genetics, DNA, inheritance, twin studies, somatotyping, nutrition science, metabolism, epigenetics</p>
+        </div>
+        <div class="card">
+          <h4 class="sub-sub">Individuals &amp; Societies (INS)</h4>
+          <p>Identity, culture, socioeconomic factors, government policy, food systems, nominative determinism</p>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <div class="hb-label">Core Question</div>
+        <p>To what extent is identity — physical, behavioural, and social — shaped by biology (nature) versus experience and environment (nurture)?</p>
+      </div>
+
+      <h3 class="sub-heading">The 8 References at a Glance</h3>
+      <table>
+        <tr><th>Ref</th><th>Title</th><th>Type</th><th>Key Discipline</th></tr>
+        <tr><td>1</td><td>Nature and Nurture video</td><td>Video Script</td><td>Sciences + INS</td></tr>
+        <tr><td>2</td><td>Nominative Determinism video</td><td>Video Script</td><td>INS + Psychology</td></tr>
+        <tr><td>3</td><td>Twin Study: Genetic similarities for traits</td><td>Data/Graph</td><td>Sciences (Biology)</td></tr>
+        <tr><td>4</td><td>Blog: Twins separated at birth</td><td>Case Study</td><td>Sciences + INS</td></tr>
+        <tr><td>5</td><td>Impact of UPF on health</td><td>Data/Graphs</td><td>Sciences + INS</td></tr>
+        <tr><td>6</td><td>Aimee Kingston's UPF article</td><td>Personal Account</td><td>Sciences + INS</td></tr>
+        <tr><td>7</td><td>Somatotyping</td><td>Scientific Diagram</td><td>Sciences + PE</td></tr>
+        <tr><td>8</td><td>Profiles of aspiring athletes</td><td>Profiles/Data</td><td>Sciences + INS</td></tr>
+      </table>
+    </section>
+
+    <!-- SOE -->
+    <section class="section" id="soe">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <div>
+          <h2>Statement of Inquiry</h2>
+          <p>The conceptual foundation of this unit</p>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="border-color:#2d5a8e;background:#e8f0f9;">
+        <div class="hb-label" style="color:#2d5a8e">Statement of Inquiry</div>
+        <p style="font-family:'Lora',serif;font-size:1.15rem;color:#1c3a5e;font-style:italic">"Identity is shaped through the interaction of genetic inheritance and environmental influences over time."</p>
+      </div>
+
+      <h3 class="sub-heading">Unpacking the Statement</h3>
+      <p>This statement has three key parts, each carefully chosen:</p>
+      <table>
+        <tr><th>Key Word</th><th>Scientific Meaning</th><th>INS Meaning</th></tr>
+        <tr><td><strong>Identity</strong></td><td>Physical traits, health predispositions, athletic ability</td><td>Cultural self, values, behaviour, social roles</td></tr>
+        <tr><td><strong>Genetic inheritance</strong></td><td>DNA, alleles, genotype, monogenic/polygenic traits</td><td>Family lineage, class, inherited social position</td></tr>
+        <tr><td><strong>Environmental influences</strong></td><td>Epigenetics, diet, exercise, exposure</td><td>Culture, education, economics, relationships, media</td></tr>
+        <tr><td><strong>Over time</strong></td><td>Development, ageing, epigenetic changes</td><td>Historical change, societal shifts, life course</td></tr>
+      </table>
+
+      <h3 class="sub-heading">Inquiry Questions</h3>
+      <div class="card">
+        <p><strong>Factual:</strong> What is the difference between nature and nurture? What is the NOVA food classification system? What is somatotyping?</p>
+        <p><strong>Conceptual:</strong> How do genes and environment interact to shape traits? How does diet influence health outcomes? How does body type relate to athletic potential?</p>
+        <p><strong>Debatable:</strong> Which has a greater influence on identity — nature or nurture? Is high UPF consumption an individual or societal responsibility? Does your name determine your destiny?</p>
+      </div>
+    </section>
+
+    <!-- CRITERIA -->
+    <section class="section" id="criteria">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <div>
+          <h2>Assessment Criteria</h2>
+          <p>Understanding exactly what the exam rewards</p>
+        </div>
+      </div>
+
+      <p>The IDU examination has a total of <strong>36 marks</strong> across two tasks, each worth 12 or 24 marks depending on how many criteria are assessed.</p>
+
+      <table>
+        <tr><th>Task</th><th>Marks</th><th>Criteria</th></tr>
+        <tr><td>Evaluating &amp; Reflecting</td><td>12 OR 24</td><td>A only, OR A and C</td></tr>
+        <tr><td>Synthesizing &amp; Reflecting</td><td>12 OR 24</td><td>B only, OR B and C</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>36</strong></td><td>A, B, C</td></tr>
+      </table>
+
+      <div class="criteria-card">
+        <div class="criteria-title">Criterion A — Evaluating</div>
+        <div class="criteria-marks">Max 12 marks</div>
+        <p>You evaluate the quality, reliability, and significance of information, evidence, and perspectives from the references. This includes data analysis, identifying limitations of sources, and making evidence-based judgments. Think: <em>Is this source reliable? What does this data actually show? Are there limitations?</em></p>
+      </div>
+
+      <div class="criteria-card b">
+        <div class="criteria-title">Criterion B — Synthesizing</div>
+        <div class="criteria-marks">Max 12 marks</div>
+        <p>You connect ideas across disciplines — bringing Sciences and INS together to create a new, integrated understanding. This is the most distinctly IDU skill: showing how knowledge from one discipline enriches or complicates knowledge from another. Think: <em>How does the biology of genetics relate to the sociology of identity?</em></p>
+      </div>
+
+      <div class="criteria-card c">
+        <div class="criteria-title">Criterion C — Reflecting</div>
+        <div class="criteria-marks">Max 12 marks</div>
+        <p>You reflect on the significance of interdisciplinary learning itself. Why does it matter to combine these disciplines? What new understanding emerged that neither discipline could achieve alone? What are the ethical implications? Think: <em>What did I learn by combining science and society that I couldn't have learned from either alone?</em></p>
+      </div>
+
+      <div class="info-box">
+        <div class="ib-label">Exam Strategy</div>
+        <p>Always name the criterion you're addressing. For Criterion B, explicitly state: "Combining scientific evidence about [X] with the societal context of [Y] reveals that..." For Criterion C, reflect on the value of the interdisciplinary approach itself.</p>
+      </div>
+    </section>
+
+    <!-- NATURE & NURTURE -->
+    <section class="section" id="nature-nurture">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <div>
+          <h2>Nature &amp; Nurture</h2>
+          <p><span class="ref-badge">Ref 1</span> Video Script</p>
+        </div>
+      </div>
+
+      <p>The nature vs nurture debate is one of the oldest and most important in science, psychology, and social studies. <strong>Nature</strong> refers to everything that comes from your genes — the biological blueprint you inherited from your parents. <strong>Nurture</strong> refers to everything outside your genes — your family, culture, education, relationships, diet, and experiences.</p>
+
+      <div class="twin-comparison">
+        <div class="twin-card mz">
+          <h4>NATURE (Genetics)</h4>
+          <ul class="styled">
+            <li>Eye colour, blood group</li>
+            <li>Potential height, body type</li>
+            <li>Predisposition to disease</li>
+            <li>Base metabolic rate</li>
+            <li>Immune system function</li>
+          </ul>
+        </div>
+        <div class="twin-card dz">
+          <h4>NURTURE (Environment)</h4>
+          <ul class="styled">
+            <li>Accent and language spoken</li>
+            <li>Food preferences and diet</li>
+            <li>Values and beliefs</li>
+            <li>Level of education</li>
+            <li>Cultural identity</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">The "Both" Category — The Most Important One</h3>
+      <p>Modern science tells us that the most interesting and complex traits are influenced by <em>both</em> nature and nurture acting together. This interaction is the central idea of the entire IDU.</p>
+
+      <table>
+        <tr><th>Trait</th><th>Nature's Role</th><th>Nurture's Role</th></tr>
+        <tr><td>Height</td><td>Genes provide a range (potential)</td><td>Nutrition, health during childhood realises potential</td></tr>
+        <tr><td>Athletic ability</td><td>Somatotype, muscle fibre type, VO2 max ceiling</td><td>Training, coaching, diet, access to facilities</td></tr>
+        <tr><td>Intelligence</td><td>Genetic cognitive potential</td><td>Education quality, stimulating environment, diet</td></tr>
+        <tr><td>Body weight</td><td>Metabolism, fat storage genes</td><td>Diet (especially UPF consumption), exercise habits</td></tr>
+        <tr><td>Health outcomes</td><td>Genetic predisposition to disease</td><td>Lifestyle, diet, environment, access to healthcare</td></tr>
+      </table>
+
+      <div class="highlight-box">
+        <div class="hb-label">Key IB Insight</div>
+        <p>Genes provide a <em>starting point</em> — a range of possible outcomes. Environment determines <em>where within that range</em> you actually end up. A person may have genes for height, but without adequate nutrition, they won't reach their genetic potential. This is precisely the mechanism that connects the genetics content to the nutrition content in this unit.</p>
+      </div>
+
+      <h3 class="sub-heading">Connecting Nature/Nurture to the IDU's Other Topics</h3>
+      <p>This topic is the conceptual backbone of the whole unit. Everything else connects back here:</p>
+      <ul class="styled">
+        <li><strong>Twin studies (Ref 3–4)</strong> use scientific methodology to <em>measure</em> the relative contribution of nature vs nurture to specific traits.</li>
+        <li><strong>Somatotyping (Ref 7)</strong> classifies body types that are shaped by both genetics and lifestyle — a direct application of this debate to sport.</li>
+        <li><strong>UPF and nutrition (Ref 5–6)</strong> shows how nurture (diet choices, food environment) modifies traits that have a genetic component (weight, disease risk).</li>
+        <li><strong>Athlete profiles (Ref 8)</strong> show how socioeconomic environment (nurture) interacts with physical traits (nature) to determine athletic opportunity.</li>
+        <li><strong>Nominative determinism (Ref 2)</strong> is a provocative claim that even a purely environmental/cultural factor — your name — might influence life outcomes.</li>
+      </ul>
+
+      <div class="summary-box">
+        <h4>Summary</h4>
+        <ul class="styled">
+          <li>Nature = genetic inheritance; Nurture = environment and experience</li>
+          <li>Most complex traits are influenced by <em>both</em> — the interaction is key</li>
+          <li>Genes provide a potential range; environment determines expression within that range</li>
+          <li>The nature/nurture framework runs through every other reference in this IDU</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- NOMINATIVE DETERMINISM -->
+    <section class="section" id="nominative">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <div>
+          <h2>Nominative Determinism</h2>
+          <p><span class="ref-badge">Ref 2</span> Video Script</p>
+        </div>
+      </div>
+
+      <p>Nominative determinism is the idea that people are drawn to — or shaped by — a life path that matches their name. The word comes from the Latin <em>nomen</em> (name) and the concept that names may <em>determine</em> destiny.</p>
+
+      <div class="info-box">
+        <div class="ib-label">Definition</div>
+        <p><strong>Nominative determinism:</strong> The hypothesis that people tend to gravitate towards fields or life outcomes that relate to their name. For example, a person named Victoria (meaning "winner") becoming an athlete; occupational surnames like Baker, Carpenter, or Painter reflecting inherited trades.</p>
+      </div>
+
+      <h3 class="sub-heading">Historical Context: Names as Identity</h3>
+      <p>Historically, many surnames originated from occupations — Baker, Carpenter, Smith. These were not coincidences; they reflected a society where occupations were hereditary, passed from parent to child. In this sense, name = family identity = environmental destiny. The environment was encoded in the name itself.</p>
+      <p>Today, people are free to choose any career regardless of their name — yet the idea of nominative determinism suggests the relationship between names and outcomes may persist in subtler psychological ways.</p>
+
+      <h3 class="sub-heading">The Winner and Loser Paradox</h3>
+      <p>The Chicago Tribune article cited in Reference 2 describes two brothers: one legally named <strong>Winner</strong> and one named <strong>Loser</strong>. Counterintuitively, the brother called Loser became a successful police detective, while Winner's life included crime and imprisonment. This suggests that:</p>
+      <ul class="styled">
+        <li>Names do not determine outcomes in a simple, direct way</li>
+        <li>Identity and achievement are shaped by many competing factors</li>
+        <li>Perhaps the name "Loser" motivated a drive to prove others wrong — an environmental/psychological effect of nurture</li>
+        <li>The story challenges any simplistic version of nominative determinism</li>
+      </ul>
+
+      <div class="highlight-box">
+        <div class="hb-label">IDU Analysis Point</div>
+        <p>The athlete profiles (Ref 8) all use names with meanings: Akira = brave warrior, Uju = plenty, Victoria = winner, Cirrus = cloud. This is deliberate. The IB is asking you to consider whether there is a relationship between identity (name meaning) and athletic potential or outcome — and to evaluate whether nominative determinism is a real scientific phenomenon or a cultural narrative.</p>
+      </div>
+
+      <h3 class="sub-heading">Science vs INS Perspective</h3>
+      <table>
+        <tr><th>Sciences View</th><th>INS View</th></tr>
+        <tr><td>No direct biological mechanism by which a name alters DNA or physiology. Names cannot change genes.</td><td>Names carry social expectations. Parents, teachers, peers treat a child differently based on their name. This shapes self-identity and opportunity (nurture).</td></tr>
+        <tr><td>Correlation is not causation — people named Victoria winning competitions may be statistical coincidence or selection bias.</td><td>Studies in psychology (implicit egotism research) suggest people are drawn to outcomes related to their name through unconscious mechanisms.</td></tr>
+        <tr><td>A name's effect on health outcomes (e.g., heart function) would require a biological pathway — no evidence exists.</td><td>Name-based discrimination in hiring and social settings is well-documented. Names shape social opportunity and, through that, outcomes.</td></tr>
+      </table>
+    </section>
+
+    <!-- TWIN STUDIES -->
+    <section class="section" id="twin-studies">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <div>
+          <h2>Twin Studies &amp; Genetic Data</h2>
+          <p><span class="ref-badge">Ref 3</span> Meta-analysis of genetic similarities</p>
+        </div>
+      </div>
+
+      <p>Twin studies are a powerful scientific tool for separating nature from nurture. By comparing <strong>monozygotic (MZ)</strong> twins — who share 100% of their DNA — with <strong>dizygotic (DZ)</strong> twins — who share approximately 50% — scientists can estimate how much of any trait is due to genetics.</p>
+
+      <div class="twin-comparison">
+        <div class="twin-card mz">
+          <h4>Monozygotic (MZ) — Identical Twins</h4>
+          <ul class="styled">
+            <li>One fertilized egg splits into two</li>
+            <li>100% identical DNA</li>
+            <li>Always same sex</li>
+            <li>Shared placenta</li>
+            <li>Any differences = environment</li>
+          </ul>
+        </div>
+        <div class="twin-card dz">
+          <h4>Dizygotic (DZ) — Fraternal Twins</h4>
+          <ul class="styled">
+            <li>Two separate eggs fertilized</li>
+            <li>~50% shared DNA (like siblings)</li>
+            <li>Can be different sexes</li>
+            <li>Separate placentas</li>
+            <li>Like regular siblings born simultaneously</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">How to Read the Data (Reference 3)</h3>
+      <p>The twin correlation chart shows correlations between 0 (no relationship) and 1 (perfect relationship) for specific traits. The <strong>higher the MZ correlation and the larger the gap between MZ and DZ</strong>, the stronger the genetic influence on that trait.</p>
+
+      <table>
+        <tr><th>Trait</th><th>MZ Correlation</th><th>DZ Correlation</th><th>Gap</th><th>Interpretation</th></tr>
+        <tr><td>Height</td><td>0.92</td><td>0.47</td><td>0.45</td><td>Strongly genetic</td></tr>
+        <tr><td>Weight maintenance</td><td>0.87</td><td>0.42</td><td>0.45</td><td>Strongly genetic</td></tr>
+        <tr><td>Structure of mouth</td><td>0.75</td><td>0.38</td><td>0.37</td><td>Mostly genetic</td></tr>
+        <tr><td>General metabolic function</td><td>0.78</td><td>0.45</td><td>0.33</td><td>Significantly genetic</td></tr>
+        <tr><td>Higher cognitive function</td><td>0.69</td><td>0.38</td><td>0.31</td><td>Moderate genetic influence</td></tr>
+        <tr><td>Heart function</td><td>0.55</td><td>0.30</td><td>0.25</td><td>Smaller genetic gap → more environmental</td></tr>
+        <tr><td>Immune system function</td><td>0.70</td><td>0.41</td><td>0.29</td><td>Moderate genetic + environmental</td></tr>
+      </table>
+
+      <div class="info-box">
+        <div class="ib-label">Why MZ twins ≠ 1.0 correlation</div>
+        <p>Even genetically identical twins differ because of <strong>epigenetics</strong> — environmental factors change <em>how</em> genes are expressed without changing the DNA sequence itself. Diet, stress, exercise, and life experiences cause different genes to switch on or off over time. This is powerful evidence that nurture acts even on identical genetics.</p>
+      </div>
+
+      <h3 class="sub-heading">What is a Meta-Analysis?</h3>
+      <p>Reference 3 is a meta-analysis — a statistical study that combines data from <em>many individual studies</em> over a 50-year period. It is more reliable than a single study because:</p>
+      <ul class="styled">
+        <li>Larger combined sample size makes results more representative</li>
+        <li>Errors and biases in individual studies are averaged out</li>
+        <li>Patterns are clearer across decades and populations</li>
+        <li>Long time span captures both genetic and environmental variation</li>
+      </ul>
+
+      <div class="highlight-box">
+        <div class="hb-label">Connecting to UPF Data (Ref 5–6)</div>
+        <p>Weight maintenance has a high genetic correlation (0.87 MZ), but Reference 5 shows that diet type (especially UPF consumption) significantly affects obesity rates. This is a perfect synthesis opportunity: genetics sets the predisposition, but diet — a nurture factor — determines whether that predisposition becomes obesity. Neither biology nor environment alone explains the health outcome.</p>
+      </div>
+
+      <div class="summary-box">
+        <h4>Key Takeaways</h4>
+        <ul class="styled">
+          <li>Height and weight have the strongest genetic correlations among the traits studied</li>
+          <li>Heart function and immune function show the most environmental influence</li>
+          <li>No trait has a perfect 1.0 MZ correlation — environment always matters</li>
+          <li>Meta-analysis over 50 years = highly reliable evidence base</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TWINS STORIES -->
+    <section class="section" id="twins-stories">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <div>
+          <h2>Twins Separated at Birth</h2>
+          <p><span class="ref-badge">Ref 4</span> Case studies: Divia &amp; Lilly; Fred &amp; Callum</p>
+        </div>
+      </div>
+
+      <p>These real-world case studies act as natural experiments — the gold standard for studying nature vs nurture. When MZ twins grow up in completely different environments, any similarities they show must be genetic; any differences must be environmental.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="athlete-name">Divia &amp; Lilly</div>
+          <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:0.75rem">Separated at birth. One in India, one in South Africa. Reunited after 34 years.</p>
+          <p><strong>Similarities (Nature):</strong> Same hairstyle, same way of touching hair, same laugh, same lipstick shade, same name (Baker), both work in museums, both have degrees in Anthropology, same nail-biting habit, same leg-crossing style, both enjoy baking.</p>
+          <p><strong>Differences (Nurture):</strong> Divia likes old rock and roll; Lilly prefers classical music.</p>
+        </div>
+        <div class="card">
+          <div class="athlete-name">Fred &amp; Callum</div>
+          <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:0.75rem">Separated at birth. Raised by different families. Both names mean "peace."</p>
+          <p><strong>Similarities (Nature):</strong> Same height and weight, same brown curly hair, both married a woman named Jane, both divorced after 12 years, both enjoy river fishing and won fishing contests, same type of headache, both work in law enforcement, same walking posture, both have a dog named Elvis, both dislike cats.</p>
+          <p><strong>Differences (Nurture):</strong> Different specific fields within law enforcement.</p>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <p><strong>Analytical caution:</strong> These are individual case studies — compelling but not statistically reliable on their own. We cannot draw general conclusions from two pairs of twins. However, they provide powerful illustrative evidence that supports the meta-analytic data in Reference 3. The similar marriage histories and pet names in Fred and Callum's case are particularly striking and suggest genetic influence on personality and preference — yet we must be careful not to over-claim.</p>
+      </div>
+
+      <h3 class="sub-heading">INS Connection: Identity and Culture</h3>
+      <p>Divia and Lilly grew up in two vastly different cultural contexts — India and South Africa — with completely different social norms, languages, and family environments. Yet their shared genetic identity produced remarkable similarities in career, habits, and physical mannerisms. This challenges the common INS assumption that cultural environment is the primary determinant of identity. It suggests that biology shapes more of our social self than many social scientists have traditionally acknowledged.</p>
+    </section>
+
+    <!-- NOVA -->
+    <section class="section" id="nova">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <div>
+          <h2>NOVA Food Classification System</h2>
+          <p><span class="ref-badge">Ref 5</span> Impact of UPF on health</p>
+        </div>
+      </div>
+
+      <p>The NOVA system was developed by researchers at the University of São Paulo, Brazil, in 2009. It classifies foods not by nutrients, but by the <strong>degree and purpose of processing</strong>. This is a paradigm shift in nutrition science — moving from "what's in the food" to "what has been done to the food."</p>
+
+      <div class="card-grid two" style="grid-template-columns:1fr 1fr">
+        <div class="card" style="border-top:3px solid #2e6b4f">
+          <h4 class="sub-sub" style="color:#2e6b4f">Group 1: Unprocessed / Minimally Processed</h4>
+          <p>Fresh, frozen, or dried fruits, vegetables, meat, fish, eggs, milk, plain grains, nuts. Processes: washing, cutting, boiling, freezing only. <strong>No additives.</strong></p>
+        </div>
+        <div class="card" style="border-top:3px solid #5a8e2d">
+          <h4 class="sub-sub" style="color:#5a8e2d">Group 2: Processed Culinary Ingredients</h4>
+          <p>Oils, butter, sugar, salt, honey, flour. Extracted from natural foods; used in cooking in small amounts. High purity of one macronutrient.</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--warn-border)">
+          <h4 class="sub-sub">Group 3: Processed Foods</h4>
+          <p>Cheese, canned foods, artisan bread, salted nuts, smoked meats. Groups 1+2 combined with preservation (salt, sugar, fermentation). Relatively recognizable ingredients.</p>
+        </div>
+        <div class="card" style="border-top:3px solid #8e2d2d">
+          <h4 class="sub-sub" style="color:#8e2d2d">Group 4: Ultra-Processed Foods (UPFs)</h4>
+          <p>Chips, biscuits, soft drinks, instant noodles, fast food burgers, mass-produced bread, cereals, flavoured yoghurts. Industrial products with additives, colourings, emulsifiers, preservatives, and artificial flavours. Often lack whole food ingredients.</p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <div class="ib-label">Key Science Concept</div>
+        <p>UPFs are engineered to be <strong>hyper-palatable</strong> — they activate reward pathways in the brain (dopamine release) in ways that natural foods do not. This is why Aimee Kingston (Ref 6) found herself still craving UPFs even after the study — a biological response to industrial food design, not a failure of willpower. This connects directly to the nature/nurture debate: our biology (nature) is being exploited by the engineered food environment (nurture).</p>
+      </div>
+
+      <h3 class="sub-heading">Reading the Diet Composition Graph (Reference 5)</h3>
+      <table>
+        <tr><th>Diet Type</th><th>Unprocessed Foods</th><th>UPFs</th><th>Pattern</th></tr>
+        <tr><td>Low UPF</td><td>~57%</td><td>~25%</td><td>Majority whole foods — healthiest</td></tr>
+        <tr><td>Medium UPF</td><td>~39%</td><td>~49%</td><td>Nearly equal split — transitional</td></tr>
+        <tr><td>High UPF</td><td>~20%</td><td>~72%</td><td>Dominated by UPFs — most processed</td></tr>
+      </table>
+
+      <p>The trend is clear and significant: as UPF intake rises, whole food intake falls dramatically. There is an inverse relationship between Groups 1 and 4. This has profound health implications shown in the next section.</p>
+    </section>
+
+    <!-- UPF HEALTH -->
+    <section class="section" id="upf-health">
+      <div class="section-header">
+        <span class="section-num">08</span>
+        <div>
+          <h2>UPF, Health Outcomes &amp; Age Patterns</h2>
+          <p><span class="ref-badge">Ref 5</span> Canadian Community Health Survey 2015</p>
+        </div>
+      </div>
+
+      <p>Two key datasets from the Canadian Community Health Survey (2015) reveal how UPF consumption correlates with health conditions across populations and age groups.</p>
+
+      <h3 class="sub-heading">Dataset 1: UPF Diet vs Health Conditions (n=13,608)</h3>
+      <table>
+        <tr><th>Condition</th><th>Low UPF</th><th>Medium UPF</th><th>High UPF</th><th>Key Observation</th></tr>
+        <tr><td>Obesity</td><td>~22%</td><td>~26%</td><td>~31%</td><td>Strongest, most linear trend</td></tr>
+        <tr><td>Diabetes</td><td>~6%</td><td>~8%</td><td>~9%</td><td>Consistent but modest increase</td></tr>
+        <tr><td>High blood pressure</td><td>~16%</td><td>~21%</td><td>~23%</td><td>Large jump from Low to Medium</td></tr>
+        <tr><td>Heart disease</td><td>~4%</td><td>~6%</td><td>~6%</td><td>Medium and High nearly identical</td></tr>
+      </table>
+
+      <div class="warn-box">
+        <p><strong>Critical thinking — Correlation ≠ Causation:</strong> This survey shows a correlation between high UPF consumption and poor health outcomes. However, this is observational data — it cannot prove that UPFs <em>cause</em> obesity. People with lower incomes may eat more UPFs <em>and</em> have less access to healthcare, meaning socioeconomic status could be a confounding variable. This is a key Criterion A evaluation point.</p>
+      </div>
+
+      <h3 class="sub-heading">Dataset 2: UPF Intake by Age Group (n=20,080)</h3>
+      <table>
+        <tr><th>Age Group</th><th>Unprocessed Foods</th><th>UPFs</th><th>Notable Point</th></tr>
+        <tr><td>Young children (2–5)</td><td>~41%</td><td>~49%</td><td>High UPF start — alarming</td></tr>
+        <tr><td>Children (6–12)</td><td>~36%</td><td>~53%</td><td><strong>Highest UPF of all groups</strong></td></tr>
+        <tr><td>Adolescents (13–18)</td><td>~36%</td><td>~52%</td><td>Persistently high UPF</td></tr>
+        <tr><td>Adults (19–54)</td><td>~41%</td><td>~43%</td><td><strong>Most balanced diet</strong></td></tr>
+        <tr><td>Adults (55+)</td><td>~40%</td><td>~46%</td><td>Slight UPF rise vs younger adults</td></tr>
+      </table>
+
+      <div class="highlight-box">
+        <div class="hb-label">The Inverted-U Pattern</div>
+        <p>UPF consumption follows an inverted U-shape: rises from childhood → peaks at ages 6–12 → stays high through adolescence → drops significantly in adults (19–54) → rises slightly again in older adults. This pattern reflects the interplay of food environment (school canteens, peer influence, advertising), autonomy (adults cook more), and convenience (older adults return to packaged foods).</p>
+      </div>
+
+      <h3 class="sub-heading">INS Analysis: Why Children and Adolescents Lead in UPF Consumption</h3>
+      <p>The high UPF rates in children (6–12) are not accidental — they reflect deliberate structural factors:</p>
+      <ul class="styled">
+        <li><strong>Food marketing:</strong> UPF companies specifically target children with advertising, cartoon characters, and school sponsorships</li>
+        <li><strong>School food environments:</strong> Many school canteens offer UPF-heavy options due to cost and convenience</li>
+        <li><strong>Parental time poverty:</strong> Busy families rely on convenience foods — a socioeconomic issue as much as a personal choice</li>
+        <li><strong>Peer influence:</strong> Social eating norms among children strongly favour UPFs</li>
+        <li><strong>Palatability:</strong> UPFs are engineered to be especially appealing to developing taste preferences</li>
+      </ul>
+
+      <div class="green-box">
+        <p><strong>Synthesis opportunity:</strong> Children's high UPF intake (nurture) acts on bodies that have genetic predispositions to certain metabolic responses (nature). A child with a genetic predisposition to obesity (nature) living in a food environment dominated by UPFs (nurture) faces a compounded risk. This is precisely the nature-nurture interaction the Statement of Inquiry describes.</p>
+      </div>
+    </section>
+
+    <!-- AIMEE KINGSTON -->
+    <section class="section" id="upf-story">
+      <div class="section-header">
+        <span class="section-num">09</span>
+        <div>
+          <h2>Aimee Kingston's Twin UPF Study</h2>
+          <p><span class="ref-badge">Ref 6</span> Newsweek article, June 2023</p>
+        </div>
+      </div>
+
+      <p>This article is a first-person account from Aimee Kingston, who participated in a study by Professor Tim Spector of King's College London via Twins UK. Aimee ate only ultra-processed foods for two weeks; her twin sister Nancy ate the same calories but from whole, minimally processed foods. The results were striking.</p>
+
+      <div class="card-grid">
+        <div class="card" style="border-top:3px solid #8e2d2d">
+          <h4 class="sub-sub" style="color:#8e2d2d">Aimee (High UPF)</h4>
+          <ul class="styled">
+            <li>Gained weight in two weeks</li>
+            <li>Blood sugar and fat levels worsened</li>
+            <li>Constantly hungry despite eating more calories</li>
+            <li>Lower mood after ~1 week</li>
+            <li>Fatigue — looked exhausted according to others</li>
+            <li>Difficulty concentrating in afternoon</li>
+            <li>Continued craving UPFs even after study ended</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:3px solid #2e6b4f">
+          <h4 class="sub-sub" style="color:#2e6b4f">Nancy (Low UPF / Whole Foods)</h4>
+          <ul class="styled">
+            <li>Lost weight</li>
+            <li>Better blood results</li>
+            <li>Did not feel hungry; sometimes couldn't finish meals</li>
+            <li>Better mood throughout</li>
+            <li>Felt fuller and more satisfied</li>
+            <li>Tried new foods (quinoa porridge) and felt satiated longer</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <div class="ib-label">Scientific Significance</div>
+        <p>Because Aimee and Nancy are identical twins (MZ), they share the same genetics. The differences observed are therefore attributable to the diet intervention (nurture), not genetics. This is a real-world twin study that mirrors Reference 3's methodology on an individual scale. Aimee's continued cravings after the study suggest that the gut microbiome — itself altered by diet — plays a role in driving food preferences, a fascinating interaction of nature and nurture.</p>
+      </div>
+
+      <h3 class="sub-heading">Evaluating This Source (Criterion A)</h3>
+      <p>This is a personal account published in a popular magazine, not a peer-reviewed scientific study. Evaluation points to raise:</p>
+      <ul class="styled">
+        <li><strong>Strengths:</strong> Identical twin design controls for genetics; same calories controlled for energy intake; first-hand, detailed observations; associated with reputable Professor Tim Spector</li>
+        <li><strong>Limitations:</strong> n=2 (only two participants); single study not peer-reviewed; personal/subjective reporting of hunger and mood; only two weeks — long-term effects not captured; Aimee already had culinary preferences that may have influenced her experience</li>
+        <li><strong>Reliability:</strong> The biological measurements (blood sugar, fat levels, weight) are objective; the subjective reports (mood, hunger) are less reliable</li>
+      </ul>
+
+      <h3 class="sub-heading">The Deceptive Health Food Problem</h3>
+      <p>Aimee notes that she had thought her diet was already low in UPFs, but discovered it wasn't — fruity yoghurts, sliced brown bread, and cereal bars labelled as "whole foods" actually contained emulsifiers, preservatives, and sweeteners, placing them in NOVA Group 4. This highlights a critical INS issue: <strong>food labelling and marketing mislead consumers</strong>. Products are marketed using health language while containing UPF ingredients — a form of information inequality that disproportionately affects consumers who lack nutritional literacy.</p>
+    </section>
+
+    <!-- SOMATOTYPING -->
+    <section class="section" id="somatotyping">
+      <div class="section-header">
+        <span class="section-num">10</span>
+        <div>
+          <h2>Somatotyping</h2>
+          <p><span class="ref-badge">Ref 7</span> Body composition and sport</p>
+        </div>
+      </div>
+
+      <p>Somatotyping is a scientific technique for assessing and classifying body shape and composition. A somatotype is expressed as a <strong>three-digit number</strong> on a scale of 1–7, representing three components:</p>
+
+      <div class="card-grid three">
+        <div class="card" style="text-align:center">
+          <h4 class="sub-sub">Endomorph</h4>
+          <p>First digit<br>Wide shoulders &amp; wide hips<br>Tendency to store fat<br>e.g. Rugby prop, sumo wrestler</p>
+        </div>
+        <div class="card" style="text-align:center">
+          <h4 class="sub-sub">Mesomorph</h4>
+          <p>Second digit<br>Wide shoulders, narrow hips<br>Muscular, athletic build<br>e.g. Sprinter, wrestler</p>
+        </div>
+        <div class="card" style="text-align:center">
+          <h4 class="sub-sub">Ectomorph</h4>
+          <p>Third digit<br>Narrow shoulders &amp; hips<br>Lean, tall build<br>e.g. High jumper, distance runner</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Somatotype Examples from the Somatoplot</h3>
+      <table>
+        <tr><th>Somatotype</th><th>Sport</th><th>Description</th></tr>
+        <tr><td>2-7-2</td><td>Weightlifting</td><td>Highly mesomorphic — maximum muscle</td></tr>
+        <tr><td>4-7-1</td><td>Wrestling</td><td>Mesomorphic with endomorphic tendency</td></tr>
+        <tr><td>4-5-2</td><td>Football</td><td>Balanced endomorph-mesomorph</td></tr>
+        <tr><td>5-5-1</td><td>Sumo wrestling</td><td>Equal endo and meso, very low ecto</td></tr>
+        <tr><td>1-6-3</td><td>Sprinting</td><td>Mostly mesomorphic, slight ectomorphic</td></tr>
+        <tr><td>2-4-4</td><td>Swimming</td><td>Balanced meso-ecto</td></tr>
+        <tr><td>2-3-5</td><td>High jump</td><td>Primarily ectomorphic</td></tr>
+        <tr><td>2-5-3</td><td>Tennis</td><td>Mesomorphic with ectomorphic tendency</td></tr>
+      </table>
+
+      <div class="highlight-box">
+        <div class="hb-label">Nature vs Nurture in Somatotyping</div>
+        <p>Somatotype is influenced by <strong>both</strong> genetics and lifestyle. Genes largely determine the range of possible body types (e.g., muscle fibre composition, bone structure). But training, nutrition, and activity shape where within that range you end up. An athlete with a genetic mesomorphic tendency who also trains intensively and eats high-protein foods will develop a higher mesomorphic score than one who doesn't train. This is a direct application of the unit's core theme.</p>
+      </div>
+
+      <h3 class="sub-heading">Connecting Somatotyping to Athlete Profiles</h3>
+      <p>The athlete profiles in Reference 8 include somatotype numbers. You should be able to:</p>
+      <ul class="styled">
+        <li>Read a three-digit somatotype and identify the dominant component</li>
+        <li>Match a somatotype to a suitable sport using the somatoplot</li>
+        <li>Evaluate whether an athlete's somatotype matches their aspired sport</li>
+        <li>Discuss how socioeconomic factors (Ref 8) interact with somatotype to determine athletic opportunity</li>
+      </ul>
+    </section>
+
+    <!-- ATHLETES -->
+    <section class="section" id="athletes">
+      <div class="section-header">
+        <span class="section-num">11</span>
+        <div>
+          <h2>Profiles of Aspiring Athletes</h2>
+          <p><span class="ref-badge">Ref 8</span> Interactive profiles</p>
+        </div>
+      </div>
+
+      <p>These four profiles are carefully designed to present athletes with varying body types, geographical contexts, and socioeconomic situations. The names are all symbolically significant. Together they ask: <strong>what combination of nature (genetics, somatotype) and nurture (financial situation, access to facilities) determines athletic success?</strong></p>
+
+      <div class="athlete-grid">
+        <div class="athlete-card">
+          <div class="athlete-name">Akira Luwi</div>
+          <div class="athlete-meaning">meaning: "brave warrior"</div>
+          <div class="athlete-stat"><span class="label">Age / Sex</span><span class="value">19 / Male</span></div>
+          <div class="athlete-stat"><span class="label">Continent</span><span class="value">Asia</span></div>
+          <div class="athlete-stat"><span class="label">Somatotype</span><span class="value">3-7-2</span></div>
+          <div class="athlete-stat"><span class="label">Distance to facilities</span><span class="value">1 km</span></div>
+          <div class="athlete-stat"><span class="label">Financial situation</span><span class="value">Only child, affluent family, above-average income</span></div>
+          <div class="athlete-stat"><span class="label">Somatotype analysis</span><span class="value">Highly mesomorphic — excellent for wrestling, sprinting, power sports</span></div>
+        </div>
+        <div class="athlete-card">
+          <div class="athlete-name">Uju Ogbonna</div>
+          <div class="athlete-meaning">meaning: "plenty"</div>
+          <div class="athlete-stat"><span class="label">Age / Sex</span><span class="value">24 / Female</span></div>
+          <div class="athlete-stat"><span class="label">Continent</span><span class="value">Africa</span></div>
+          <div class="athlete-stat"><span class="label">Somatotype</span><span class="value">2-4-4</span></div>
+          <div class="athlete-stat"><span class="label">Distance to facilities</span><span class="value">4 km</span></div>
+          <div class="athlete-stat"><span class="label">Financial situation</span><span class="value">Married with child, solicitor, above-average wage, stable</span></div>
+          <div class="athlete-stat"><span class="label">Somatotype analysis</span><span class="value">Balanced meso-ecto — suitable for swimming, tennis, middle-distance</span></div>
+        </div>
+        <div class="athlete-card">
+          <div class="athlete-name">Cirrus Rodriguez</div>
+          <div class="athlete-meaning">meaning: "cloud"</div>
+          <div class="athlete-stat"><span class="label">Age / Sex</span><span class="value">20 / Male</span></div>
+          <div class="athlete-stat"><span class="label">Continent</span><span class="value">South America</span></div>
+          <div class="athlete-stat"><span class="label">Somatotype</span><span class="value">5-5-1</span></div>
+          <div class="athlete-stat"><span class="label">Distance to facilities</span><span class="value">50 km</span></div>
+          <div class="athlete-stat"><span class="label">Financial situation</span><span class="value">Lives alone, unemployed after rugby contract not renewed (knee injury)</span></div>
+          <div class="athlete-stat"><span class="label">Somatotype analysis</span><span class="value">Balanced endo-meso — naturally suited for rugby, football, power sports</span></div>
+        </div>
+        <div class="athlete-card">
+          <div class="athlete-name">Victoria Johnson</div>
+          <div class="athlete-meaning">meaning: "winner"</div>
+          <div class="athlete-stat"><span class="label">Age / Sex</span><span class="value">18 / Female</span></div>
+          <div class="athlete-stat"><span class="label">Continent</span><span class="value">North America</span></div>
+          <div class="athlete-stat"><span class="label">Somatotype</span><span class="value">1-6-2</span></div>
+          <div class="athlete-stat"><span class="label">Distance to facilities</span><span class="value">0.5 km</span></div>
+          <div class="athlete-stat"><span class="label">Financial situation</span><span class="value">University student on a sports scholarship</span></div>
+          <div class="athlete-stat"><span class="label">Somatotype analysis</span><span class="value">Highly mesomorphic — excellent for sprinting, weightlifting, power sports</span></div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Comparative Analysis: Nature + Nurture in Athletic Potential</h3>
+      <table>
+        <tr><th>Athlete</th><th>Nature Advantage</th><th>Nurture Advantage</th><th>Nurture Challenge</th></tr>
+        <tr><td>Akira</td><td>High mesomorphic somatotype (3-7-2)</td><td>Affluent family, nearby facilities, financial support</td><td>Cultural pressure as only child?</td></tr>
+        <tr><td>Uju</td><td>Versatile meso-ecto build (2-4-4)</td><td>Financial stability, professional career</td><td>Older (24), family responsibilities, 4km from facilities</td></tr>
+        <tr><td>Cirrus</td><td>Naturally suited somatotype for rugby (5-5-1)</td><td>Prior professional rugby experience</td><td>50km from facilities, unemployed, lives alone, recent injury</td></tr>
+        <tr><td>Victoria</td><td>High mesomorphic build (1-6-2)</td><td>Sports scholarship, very close to facilities (0.5km)</td><td>Youngest athlete — less experience</td></tr>
+      </table>
+
+      <div class="highlight-box">
+        <div class="hb-label">Nominative Determinism Link</div>
+        <p>Victoria means "winner" — and she has the most advantageous situation: a sports scholarship, closest facilities (0.5 km), and a highly athletic somatotype. Is this nominative determinism at work? Or is it the IB presenting a carefully constructed case study for students to analyse? The answer matters for your evaluation — you should question whether the name meanings are meaningful or coincidental.</p>
+      </div>
+
+      <p>Cirrus Rodriguez is the most challenging case. He has a natural somatotype suited to rugby, and once had a professional contract — suggesting his genes provided genuine athletic potential (nature). But unemployment, injury, 50km distance from facilities, and living alone are all nurture factors that actively impede his ability to develop that potential. This is a powerful example of how environmental circumstances can override biological advantage.</p>
+    </section>
+
+    <!-- INTERDISCIPLINARY -->
+    <section class="section" id="interdisciplinary">
+      <div class="section-header">
+        <span class="section-num">12</span>
+        <div>
+          <h2>Interdisciplinary Connections</h2>
+          <p>Synthesis: how the disciplines illuminate each other</p>
+        </div>
+      </div>
+
+      <p>The whole point of an IDU is that combining disciplines creates understanding that neither discipline alone could achieve. Here are the most important connections to make in your exam responses.</p>
+
+      <div class="concept-map">
+        <div class="cm-center">Identity: Who Are We?</div>
+        <div class="cm-branches">
+          <div class="cm-node">Genetics &amp; DNA (Science)</div>
+          <div class="cm-node">Culture &amp; Environment (INS)</div>
+          <div class="cm-node">Food Systems &amp; Diet (Sci + INS)</div>
+          <div class="cm-node">Athletic Body Type (Sci + PE)</div>
+          <div class="cm-node">Names &amp; Language (INS)</div>
+          <div class="cm-node">Socioeconomic Access (INS)</div>
+          <div class="cm-node">Epigenetics (Science)</div>
+          <div class="cm-node">Public Health Policy (INS + Sci)</div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Key Synthesis Connections to Use in the Exam</h3>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapse(this)">
+          <span>1. Genetics × Socioeconomic Inequality</span>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="collapsible-body">
+          <p>Science tells us that weight and metabolic function have high genetic correlations (Ref 3). INS shows that access to healthy food is unequal — lower-income communities face food deserts where UPFs are the only affordable option (Ref 5). The synthesis: a person's genetic predisposition to obesity may only become actual obesity if they also live in an environment where healthy food is inaccessible. Biology sets the risk; society determines whether that risk is realised. Policies to reduce UPF consumption must therefore address both biological knowledge and socioeconomic inequality.</p>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapse(this)">
+          <span>2. Somatotype × Access to Training (Athletic Identity)</span>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="collapsible-body">
+          <p>Somatotyping (Ref 7) identifies the natural body type that predisposes someone to excel in a sport. Athlete profiles (Ref 8) show that proximity to facilities, financial resources, and social support determine whether that natural aptitude can be developed. Cirrus Rodriguez has a rugby-appropriate somatotype but faces structural barriers: 50km from facilities, unemployed, injured. Victoria Johnson has a similarly athletic somatotype but with a scholarship and nearby facilities. The science says both have potential; the social reality determines who achieves it.</p>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapse(this)">
+          <span>3. Twin Studies × Food Environment</span>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="collapsible-body">
+          <p>Twin studies (Refs 3 and 6) show that even genetically identical people respond differently to diet interventions. Aimee and Nancy had the same DNA but dramatically different health outcomes after two weeks of different diets (Ref 6). This demonstrates that the food environment — a nurture factor — can override or amplify genetic predispositions in real time. Combined with the population data showing children's highest UPF intake (Ref 5), this creates a powerful argument for school nutrition policies: the food environment during development critically shapes how genetic potential for health is realised.</p>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapse(this)">
+          <span>4. Nominative Determinism × Cultural Identity (INS)</span>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="collapsible-body">
+          <p>Names are a purely cultural construct (nurture), yet they carry social expectations that shape how others treat us and how we perceive ourselves. The twin case studies (Ref 4) show that Fred and Callum — both named "peace" — share remarkable personality similarities despite completely different upbringings. Yet this could be genetic (they are MZ twins) rather than nominative. The synthesis: separating the effect of names (cultural nurture) from genetics in twins who share name meanings is genuinely impossible — an elegant illustration of why IDU thinking is necessary to understand identity.</p>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapse(this)">
+          <span>5. Epigenetics: The Bridge Between Nature and Nurture</span>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="collapsible-body">
+          <p>Epigenetics is arguably the most important scientific concept bridging this entire IDU. Epigenetic changes are modifications to <em>how</em> genes are expressed — not the DNA sequence itself, but whether genes are switched on or off — triggered by environmental factors like diet, stress, exercise, and pollution. This means nurture (environment) literally rewrites how nature (genes) operates within an individual's lifetime, and in some cases these changes can be passed to offspring. High UPF diets may cause epigenetic changes affecting metabolic genes. Chronic stress (itself often socioeconomically determined) alters immune and cognitive gene expression. Epigenetics makes the nature/nurture binary scientifically obsolete.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Key Concepts Summary Table</h3>
+      <table>
+        <tr><th>Sciences Concept</th><th>INS Concept</th><th>Connection</th></tr>
+        <tr><td>Nutrition &amp; metabolism</td><td>Socioeconomic inequality</td><td>Diet quality is determined by food access, which is determined by income</td></tr>
+        <tr><td>Non-communicable diseases</td><td>Government policy &amp; regulation</td><td>Biological disease burden requires political solutions (sugar taxes, food labelling)</td></tr>
+        <tr><td>Correlation vs causation</td><td>Consumer behaviour &amp; media influence</td><td>UPF marketing creates food choices that look voluntary but are influenced by advertising</td></tr>
+        <tr><td>Biochemistry of processed fats/sugars</td><td>Globalisation of food systems</td><td>Industrial food processing creates cheap UPFs that are globally distributed, bypassing local food cultures</td></tr>
+        <tr><td>Somatotyping</td><td>Sports infrastructure &amp; access</td><td>Body type potential is only realisable with access to training, facilities, and financial support</td></tr>
+        <tr><td>Genetic heritability</td><td>Cultural identity</td><td>Even traits that seem purely cultural (name choices, musical preferences) have genetic components</td></tr>
+      </table>
+    </section>
+
+    <!-- QUESTIONS -->
+    <section class="section" id="questions">
+      <div class="section-header">
+        <span class="section-num">13</span>
+        <div>
+          <h2>Revision Questions</h2>
+          <p>Factual, analytical, and exam-style questions with model answers</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">A. Factual / Data Questions</h3>
+
+      <div class="question-block">
+        <div class="q-header" onclick="toggleQ(this)">
+          <span class="q-num">Q1</span>
+          <span>State the NOVA Group 4 classification. Give two examples of UPFs.</span>
+        </div>
+        <div class="q-ans">
+          <p><strong>Model Answer:</strong> NOVA Group 4 — Ultra-Processed Foods — are industrial products made mostly from processed ingredients rather than whole foods, often containing additives, colourings, emulsifiers, and preservatives. Examples: chips/crisps, mass-produced bread, instant noodles, biscuits, soft drinks, fast food burgers.</p>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="q-header" onclick="toggleQ(this)">
+          <span class="q-num">Q2</span>
+          <span>Identify the trait with the highest MZ correlation in Reference 3. What does this tell us?</span>
+        </div>
+        <div class="q-ans">
+          <p><strong>Model Answer:</strong> Height has the highest MZ correlation at 0.92. This indicates that height is strongly influenced by genetics — identical twins are nearly identical in height. However, the DZ correlation of 0.47 (not 0.46, which would be exactly half of 0.92) confirms a significant genetic contribution but also shows environmental factors play a role, since the correlation is not 1.0 even in MZ twins.</p>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="q-header" onclick="toggleQ(this)">
+          <span class="q-num">Q3</span>
+          <span>State the somatotype of Cirrus Rodriguez and suggest a suitable sport based on the somatoplot.</span>
+        </div>
+        <div class="q-ans">
+          <p><strong>Model Answer:</strong> Cirrus Rodriguez has a somatotype of 5-5-1. This indicates equally high endomorphic (5) and mesomorphic (5) components with a very low ectomorphic (1) component. Based on the somatoplot, this body type is most closely associated with sumo wrestling (5-5-1). This aligns with his background in rugby — also a power/contact sport suited to this build. His body type is not well-suited to endurance or ectomorphic sports like high jump or volleyball.</p>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="q-header" onclick="toggleQ(this)">
+          <span class="q-num">Q4</span>
+          <span>What percentage of a High UPF diet consists of ultra-processed foods, according to Reference 5?</span>
+        </div>
+        <div class="q-ans">
+          <p><strong>Model Answer:</strong> Approximately 72% of the daily diet in the High UPF group consists of ultra-processed foods, while unprocessed foods account for only approximately 20%. This means nearly three-quarters of the diet comes from industrial food products with limited nutritional value.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">B. Analytical Questions (4–6 marks)</h3>
+
+      <div class="question-block">
+        <div class="q-header" onclick="toggleQ(this)">
+          <span class="q-num">Q5</span>
+          <span>Explain why monozygotic twins do not show a perfect correlation (1.0) for any trait. Use the concept of epigenetics in your answer.</span>
+        </div>
+        <div class="q-ans">
+          <p><strong>Model Answer:</strong> Although monozygotic (MZ) twins share 100% of their DNA, they do not show perfect correlations for any measured trait because the <em>expression</em> of genes is modified by environmental factors through a process called epigenetics. Epigenetic changes — such as DNA methylation and histone modification — alter whether genes are switched on or off without changing the DNA sequence itself. These changes are triggered by diet, stress, exercise, and lived experiences. Over time, even genetically identical twins develop different epigenetic profiles, leading to measurable differences in height, weight, immune function, and other traits. This demonstrates that nurture (environment) acts on nature (genetics) at the molecular level, making a perfect genetic correlation impossible.</p>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="q-header" onclick="toggleQ(this)">
+          <span class="q-num">Q6</span>
+          <span>Compare the dietary situations of children aged 6–12 and adults aged 19–54. Suggest two social factors that might explain the difference.</span>
+        </div>
+        <div class="q-ans">
+          <p><strong>Model Answer:</strong> According to the Canadian Community Health Survey data (2015, n=20,080), children aged 6–12 have the highest UPF intake of all age groups (~53%) and the lowest unprocessed food intake (~36%). Adults aged 19–54 show the most balanced diet of all groups, with unprocessed foods at ~41% and UPFs at ~43%. The difference of approximately 10 percentage points in UPF consumption reflects several social factors. First, children in this age group typically eat in school canteens and at home where parents make food choices on their behalf — both environments may offer limited whole food options due to cost, convenience, and food marketing. Second, adults have greater autonomy over food choices and are more likely to cook at home, as suggested by the higher proportion of processed culinary ingredients (Group 2) in their diet. Additionally, health awareness generally increases with age and education, making adults more likely to seek out whole food options.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">C. IDU Synthesis Questions (8–12 marks)</h3>
+
+      <div class="question-block">
+        <div class="q-header" onclick="toggleQ(this)">
+          <span class="q-num">Q7</span>
+          <span>"The health consequences of high UPF consumption are an individual responsibility, not a societal one." Evaluate this statement using evidence from at least two references.</span>
+        </div>
+        <div class="q-ans">
+          <p><strong>Model Answer (key points):</strong></p>
+          <p><strong>Individual responsibility argument:</strong> Adults make conscious food choices. Aimee Kingston (Ref 6) acknowledges she was unaware of how many UPFs she was consuming — suggesting that greater personal awareness could lead to better choices. In a free society, individuals can choose to read ingredient labels and avoid UPFs.</p>
+          <p><strong>Societal responsibility argument:</strong> The Canadian data (Ref 5) shows that children aged 6–12 — who cannot be held responsible for their own food environment — have the highest UPF intake of any group (~53%). This indicates that the food environment, not individual choice, drives consumption at vulnerable ages. Food companies deliberately engineer UPFs to be hyper-palatable and market them specifically to children (a societal-level issue). Low-income groups face food deserts where UPFs may be the only affordable option. Aimee herself was misled by health-food marketing on products that were actually UPFs — consumers cannot make informed choices without accurate labelling, which requires government regulation.</p>
+          <p><strong>Synthesis conclusion:</strong> Individual responsibility is limited when the food environment is itself designed to undermine personal choice. Biological evidence (Ref 5) shows that high UPF diets correlate with obesity, diabetes, and cardiovascular disease — conditions that burden public healthcare systems. Both individual education and systemic policy intervention (sugar taxes, marketing restrictions to children, mandatory NOVA labelling) are necessary. To frame this as purely individual responsibility ignores the scientific reality that food industry practices and socioeconomic inequality are powerful determinants of diet quality.</p>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <div class="q-header" onclick="toggleQ(this)">
+          <span class="q-num">Q8</span>
+          <span>Using the athlete profiles (Ref 8) and the somatotyping diagram (Ref 7), evaluate the extent to which athletic potential is determined by nature versus nurture.</span>
+        </div>
+        <div class="q-ans">
+          <p><strong>Model Answer (key points):</strong></p>
+          <p><strong>Nature argument:</strong> Somatotype (Ref 7) is largely genetically determined and strongly predicts athletic aptitude. Akira Luwi's somatotype of 3-7-2 (highly mesomorphic) suggests natural aptitude for power sports. Victoria Johnson's 1-6-2 somatotype similarly indicates high athletic potential. These genetic body compositions provide the biological substrate necessary for elite athletic performance — without the right muscle fibre composition, bone density, and body proportions, no amount of training will produce elite performance in a mismatched sport.</p>
+          <p><strong>Nurture argument:</strong> Cirrus Rodriguez demonstrates how nurture can obstruct nature. Despite having a somatotype suited to rugby (5-5-1) and having previously held a professional contract, he is now unemployed, living 50km from the nearest sports facilities, and recovering from injury. His biological potential cannot be developed without the environmental resources to do so. Victoria Johnson, by contrast, benefits from a sports scholarship and facilities 0.5km away — nurture advantages that amplify her natural athletic build.</p>
+          <p><strong>Synthesis:</strong> Athletic success requires both nature (somatotype, genetic physiology) and nurture (access to training, financial support, coaching, and proximity to facilities). The data from Ref 8 reveals that socioeconomic factors — a core INS concept — determine whether biological potential becomes actual athletic achievement. A truly equitable sports system would need to address the structural barriers that prevent athletes like Cirrus from realising their genetic potential.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">D. Reflection Questions (Criterion C)</h3>
+
+      <div class="question-block">
+        <div class="q-header" onclick="toggleQ(this)">
+          <span class="q-num">Q9</span>
+          <span>Reflect on what you understand about identity that you could not have understood by studying either Sciences or INS alone.</span>
+        </div>
+        <div class="q-ans">
+          <p><strong>Model Answer:</strong> Studying Sciences alone would tell me that identity is largely genetically determined — that my height, metabolism, immune function, and athletic potential are all significantly heritable. Studying INS alone would emphasise the social construction of identity — that culture, class, access, and language shape who I become. But by combining both disciplines, I understand that neither is sufficient: epigenetics shows that my social environment literally reprograms how my genes are expressed; the athlete profiles show that biological potential is meaningless without social and economic support; the UPF data shows that the food industry — a societal force — exploits biological vulnerabilities (taste preferences, dopamine responses) to shape consumption. Identity, I now understand, is not determined by nature or nurture but by their continuous, dynamic interaction. This insight could only emerge from the interdisciplinary approach — it requires both the molecular biology of gene expression and the sociological analysis of inequality to become visible.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section class="section" id="glossary">
+      <div class="section-header">
+        <span class="section-num">14</span>
+        <div>
+          <h2>Key Terminology Glossary</h2>
+          <p>Essential terms for your exam responses</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="glossary-item">
+          <span class="gloss-term">Nature</span>
+          <span class="gloss-def">All traits and characteristics determined by an organism's genetic inheritance — the genes passed from parents to offspring via DNA</span>
+        </div>
+        <div class="glossary-item">
+          <span class="gloss-term">Nurture</span>
+          <span class="gloss-def">All environmental influences on a person's development — including family, culture, diet, education, relationships, and socioeconomic conditions</span>
+        </div>
+        <div class="glossary-item">
+          <span class="gloss-term">Epigenetics</span>
+          <span class="gloss-def">The study of how environmental factors cause heritable changes in gene expression without altering the underlying DNA sequence; the molecular mechanism through which nurture affects nature</span>
+        </div>
+        <div class="glossary-item">
+          <span class="gloss-term">Monozygotic (MZ)</span>
+          <span class="gloss-def">Identical twins formed from a single fertilized egg that splits; share 100% of their DNA</span>
+        </div>
+        <div class="glossary-item">
+          <span class="gloss-term">Dizygotic (DZ)</span>
+          <span class="gloss-def">Fraternal/non-identical twins formed from two separate fertilized eggs; share approximately 50% of their DNA, like ordinary siblings</span>
+        </div>
+        <div class="glossary-item">
+          <span class="gloss-term">Meta-analysis</span>
+          <span class="gloss-def">A statistical technique that combines data from multiple studies to draw a single, more reliable conclusion; used in Reference 3 for the twin study data</span>
+        </div>
+        <div class="glossary-item">
+          <span class="gloss-term">NOVA system</span>
+          <span class="gloss-def">A food classification framework developed at the University of São Paulo (2009) that categorizes foods by the degree and purpose of processing into four groups</span>
+        </div>
+        <div class="glossary-item">
+          <span class="gloss-term">Ultra-Processed Foods (UPFs)</span>
+          <span class="gloss-def">NOVA Group 4 — industrial food products containing additives, colourings, emulsifiers, and artificial ingredients; typically high in energy density and low in micronutrients</span>
+        </div>
+        <div class="glossary-item">
+          <span class="gloss-term">Somatotyping</span>
+          <span class="gloss-def">A technique for assessing and classifying body shape and composition using a three-digit scale (1–7) representing endomorphic, mesomorphic, and ectomorphic components</span>
+        </div>
+        <div class="glossary-item">
+          <span class="gloss-term">Mesomorph</span>
+          <span class="gloss-def">A body type characterised by wide shoulders, narrow hips, and a muscular build; associated with power sports like sprinting and wrestling</span>
+        </div>
+        <div class="glossary-item">
+          <span class="gloss-term">Endomorph</span>
+          <span class="gloss-def">A body type characterised by wide shoulders and wide hips; tendency towards higher fat storage; associated with strength sports</span>
+        </div>
+        <div class="glossary-item">
+          <span class="gloss-term">Ectomorph</span>
+          <span class="gloss-def">A body type characterised by narrow shoulders and hips, lean build; associated with endurance and height-based sports like high jump</span>
+        </div>
+        <div class="glossary-item">
+          <span class="gloss-term">Nominative determinism</span>
+          <span class="gloss-def">The hypothesis that people are drawn to life paths or occupations that relate to their name; from Latin nomen (name)</span>
+        </div>
+        <div class="glossary-item">
+          <span class="gloss-term">Correlation</span>
+          <span class="gloss-def">A statistical measure of the relationship between two variables; ranges from 0 (no relationship) to 1 (perfect relationship). Does not imply causation.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="gloss-term">Non-communicable disease (NCD)</span>
+          <span class="gloss-def">A disease that is not transmissible from person to person; includes obesity, diabetes, cardiovascular disease, and cancer — all linked to high UPF consumption</span>
+        </div>
+        <div class="glossary-item">
+          <span class="gloss-term">Hyper-palatable</span>
+          <span class="gloss-def">Engineered to be exceptionally appealing to human taste — typically through combinations of sugar, fat, and salt that trigger dopamine release, making UPFs difficult to stop eating</span>
+        </div>
+        <div class="glossary-item">
+          <span class="gloss-term">Heritability</span>
+          <span class="gloss-def">The proportion of variation in a trait within a population that is attributable to genetic factors; measured using twin studies</span>
+        </div>
+        <div class="glossary-item">
+          <span class="gloss-term">Confounding variable</span>
+          <span class="gloss-def">A variable that correlates with both the independent and dependent variable, potentially creating a false impression of causation; e.g. socioeconomic status may explain both high UPF intake and poor health outcomes</span>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">What You Must Remember</h3>
+      <div class="info-box">
+        <div class="ib-label">Essential points for exam success</div>
+        <ul class="styled">
+          <li>Always connect disciplines — never answer from only Science or only INS</li>
+          <li>Use specific data: quote correlations from Ref 3, percentages from Ref 5, names and somatotypes from Ref 8</li>
+          <li>Correlation ≠ causation — always flag this when interpreting health data</li>
+          <li>Name the criteria you are addressing in your response</li>
+          <li>Epigenetics is your bridge between nature and nurture — use it in Criterion B responses</li>
+          <li>Evaluate sources for Criterion A: sample size, method, year, limitations</li>
+          <li>For Criterion C: reflect on <em>why the interdisciplinary approach is necessary</em> — not just what you learned</li>
+        </ul>
+      </div>
+    </section>
+
+  </div><!-- /content -->
+</main>
+</div><!-- /layout -->
+
+<script>
+// Dark mode
+const toggle = document.getElementById('darkToggle');
+toggle.addEventListener('change', () => {
+  document.body.classList.toggle('dark', toggle.checked);
+  localStorage.setItem('dark', toggle.checked);
+});
+if (localStorage.getItem('dark') === 'true') {
+  toggle.checked = true;
+  document.body.classList.add('dark');
+}
+
+// Collapsible sections
+function toggleCollapse(header) {
+  const body = header.nextElementSibling;
+  header.classList.toggle('open');
+  body.classList.toggle('open');
+}
+
+// Question toggles
+function toggleQ(header) {
+  const ans = header.nextElementSibling;
+  ans.classList.toggle('open');
+}
+
+// Active nav on scroll
+const sections = document.querySelectorAll('.section');
+const navItems = document.querySelectorAll('.nav-item');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navItems.forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
